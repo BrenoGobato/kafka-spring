@@ -1,0 +1,15 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: group-accounting
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serializition.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serializition.StringDeserializer
+    producer:
+      key-deserializer: org.apache.kafka.common.serializition.StringSerializer
+      value-deserializer: org.apache.kafka.common.serializition.StringSerializer
+ 
+#Kafka's core protocol handles all data as an array of bytes (byte[])
+#DESERIALIZER is the process that "deconvert" the byte to data type pre-set initially, and then can be read by consumer
+#SERIALIZER is the process that convert the data int byte that data can be sent to broker and stored
